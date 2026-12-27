@@ -1,0 +1,14 @@
+{
+  "name": "Мой волшебный день",
+  "short_name": "Мой день",
+  "description": "Добрые дела, игры и звёздочки на каждый день",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2ff",
+  "theme_color": "#8065dc",
+  "lang": "ru",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
