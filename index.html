@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8065dc">
+<meta name="description" content="Добрые задания, игры и звёздочки на каждый день.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌈%3C/text%3E%3C/svg%3E">
+<title>Мой волшебный день</title>
+<style>
+:root{--ink:#342d50;--muted:#77718e;--purple:#8065dc;--pink:#ff8eb4;--yellow:#ffd66b;--mint:#82d9bd;--paper:#fff;--bg:#f6f2ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#f9f4ff,#fff5f3 55%,#f0fbf7);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible{outline:4px solid #f4b942;outline-offset:3px}.app{max-width:760px;margin:auto;padding:18px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:900;font-size:clamp(20px,5vw,28px);letter-spacing:-.5px}.stars{background:#fff;border:2px solid #f4e8b8;border-radius:22px;padding:9px 14px;font-weight:900;white-space:nowrap}.hello{text-align:center;padding:18px 8px 12px}.hero{font-size:65px;line-height:1.2}.hello h1{font-size:clamp(25px,6vw,34px);margin:5px 0}.hello p{color:var(--muted);margin:4px 0}.date{font-weight:750;color:var(--purple);font-size:14px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}.tab{border:0;border-radius:17px;background:#fff;padding:12px 5px;font-weight:800;color:var(--muted);box-shadow:0 3px 12px #4b36740c}.tab.active{background:var(--purple);color:white}.panel{background:#fff;border:1px solid #eee8fa;border-radius:25px;padding:18px;box-shadow:0 10px 30px #59458c0d}.panel h2{margin:0 0 5px;font-size:23px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px}.task{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:18px;background:#faf8ff;margin:9px 0;border:2px solid transparent;min-height:68px}.task.done{background:#f0fbf6;border-color:#c7efdf}.task .emoji{font-size:28px}.task .tasktext{flex:1;font-weight:750}.task small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}.check{width:34px;height:34px;border:2px solid #d8d0ed;background:white;border-radius:12px;color:white;font-size:20px;font-weight:900}.done .check{background:#4fbd91;border-color:#4fbd91}.progress{height:12px;background:#eee9f8;border-radius:20px;overflow:hidden;margin:14px 0 6px}.bar{height:100%;background:linear-gradient(90deg,#8f75e7,#f39ab8);width:0;transition:width .3s}.progressline{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}.reward{text-align:center;background:#fff8e5;border-radius:20px;padding:13px;margin-top:14px}.reward strong{font-size:19px}.reward .big{font-size:34px}.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game{background:#fbf8ff;border:2px solid #eee6fb;border-radius:20px;padding:15px 10px;text-align:center;color:var(--ink);font-weight:800}.game span{display:block;font-size:37px;margin-bottom:6px}.game:active{transform:scale(.98)}.gamebox{background:#fff7e8;border-radius:20px;padding:17px;text-align:center;margin-top:14px}.gamebox .question{font-size:42px;font-weight:900;margin:10px}.answers{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.answer{border:0;border-radius:15px;background:white;padding:12px 20px;font-size:24px;font-weight:900;box-shadow:0 3px 9px #0000000d}.primary{border:0;border-radius:16px;background:var(--purple);color:white;padding:13px 18px;font-weight:850;margin-top:10px}.secondary{border:2px solid #e8e1f4;border-radius:15px;background:white;color:var(--ink);padding:10px 14px;font-weight:750}.notice{min-height:24px;font-weight:800;margin-top:10px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.day{background:#faf8ff;border-radius:12px;text-align:center;padding:9px 2px;font-size:12px}.day b{display:block;font-size:17px}.day.today{background:#eee8ff;border:2px solid var(--purple)}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 0}.spark{font-size:22px}.hidden{display:none!important}@media(min-width:600px){.app{padding-top:25px}.panel{padding:23px}.task{padding:15px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand">🌈 Мой волшебный день</div><div class="stars" aria-live="polite">⭐ <span id="starCount">0</span></div></header>
+<section class="hello"><div class="hero">🦄✨</div><h1>Привет, волшебница!</h1><p>Сегодня тебя ждут добрые дела и маленькие открытия.</p><div class="date" id="today"></div></section>
+<nav class="tabs" aria-label="Разделы"><button class="tab active" data-tab="day">☀️ Мой день</button><button class="tab" data-tab="play">🧩 Игры</button><button class="tab" data-tab="stars">🏆 Мои звёзды</button></nav>
+<section id="day" class="panel">
+<h2>Мои добрые дела 💖</h2><p class="sub">Нажми на квадратик, когда закончишь задание.</p>
+<div id="tasks"></div>
+<div class="progressline"><span>Мой волшебный прогресс</span><span id="progressText">0 из 5</span></div><div class="progress"><div class="bar" id="progressBar"></div></div>
+<div class="reward"><div class="big">🎁</div><strong id="rewardTitle">Каждое дело — маленькая победа!</strong><div class="sub" id="rewardText">Собери звёздочки за свои старания.</div></div>
+</section>
+<section id="play" class="panel hidden"><h2>Время поиграть! 🎈</h2><p class="sub">Выбирай игру. Можно играть вместе с мамой или папой.</p>
+<div class="games"><button class="game" data-game="count"><span>🍓</span>Считай ягоды</button><button class="game" data-game="english"><span>🐱</span>Английские слова</button><button class="game" data-game="memory"><span>🧠</span>Запомни число</button><button class="game" data-game="kind"><span>💗</span>Доброе задание</button></div>
+<div class="gamebox hidden" id="gameBox"><div id="gameTitle" style="font-weight:850"></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="notice" id="gameNotice" aria-live="polite"></div><button class="primary" id="nextGame">Ещё задание</button></div>
+</section>
+<section id="stars" class="panel hidden"><h2>Моя коллекция ⭐</h2><p class="sub">Звёздочки — это награда за старание, а не за идеальность.</p><div style="text-align:center;padding:12px"><div style="font-size:62px">🌟</div><div style="font-size:34px;font-weight:900" id="bigCount">0</div><div class="sub">собранных звёздочек</div></div><div class="progress"><div class="bar" id="starBar"></div></div><p id="nextReward" style="text-align:center;font-weight:750">До первой большой победы — 5 звёздочек!</p><div class="reward"><div class="big">🫶</div><strong>Самая главная награда — твои старания!</strong><div class="sub">Можно придумать семейную награду вместе с родителями.</div></div><button class="secondary" id="resetDay">Начать новый день</button></section>
+<footer class="footer">Сделано с любовью 💜 Все звёздочки хранятся только на этом устройстве.</footer>
+</main>
+<script>
+const tasks=[{id:"bed",e:"🛏️",t:"Заправить кроватку",d:"Сделать своё местечко уютным"},{id:"teeth",e:"🪥",t:"Почистить зубки",d:"Улыбка сияет!"},{id:"dress",e:"👗",t:"Одеться самостоятельно",d:"Я уже так много умею!"},{id:"tidy",e:"🧸",t:"Убрать игрушки",d:"У каждой игрушки свой домик"},{id:"book",e:"📚",t:"Почитать с близкими",d:"Хотя бы одну интересную историю"}];
+const todayKey=()=>new Date().toLocaleDateString("en-CA");
+const load=()=>{try{return JSON.parse(localStorage.getItem("magic-day")||"{}")}catch{return {}}};
+let data=load();if(data.date!==todayKey())data={date:todayKey(),done:[],stars:data.stars||0};
+if(!Array.isArray(data.done))data.done=[];if(typeof data.stars!=="number")data.stars=0;
+const save=()=>localStorage.setItem("magic-day",JSON.stringify(data));
+const $=id=>document.getElementById(id);
+$("today").textContent=new Intl.DateTimeFormat("ru-RU",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+function render(){ $("starCount").textContent=data.stars;$("bigCount").textContent=data.stars;
+$("tasks").innerHTML=tasks.map(t=>{let done=data.done.includes(t.id);return '<div class="task '+(done?'done':'')+'"><span class="emoji">'+t.e+'</span><div class="tasktext">'+t.t+'<small>'+t.d+'</small></div><button class="check" data-task="'+t.id+'" aria-label="'+(done?'Отменить':'Выполнено')+'">'+(done?'✓':'')+'</button></div>'}).join("");
+let n=data.done.length;$("progressText").textContent=n+" из "+tasks.length;$("progressBar").style.width=(n/tasks.length*100)+"%";$("starBar").style.width=(data.stars%5)*20+"%";
+$("rewardTitle").textContent=n===5?"Ура! Все дела выполнены! 🎉":n>=3?"Ты большая молодец! 💖":"Каждое дело — маленькая победа!";
+$("rewardText").textContent=n===5?"Сегодня ты собрала целую россыпь волшебства!":"Ещё "+(tasks.length-n)+" "+(tasks.length-n===1?"дело":"дел(а)")+" — и день будет полон побед!";
+$("nextReward").textContent=data.stars%5===0&&data.stars>0?"Ты собрала "+data.stars+" звёздочек! Пора отпраздновать!":"До следующей пятёрки — "+(5-data.stars%5)+" звёздочек!"}
+$("tasks").addEventListener("click",e=>{let b=e.target.closest("[data-task]");if(!b)return;let id=b.dataset.task;if(data.done.includes(id)){data.done=data.done.filter(x=>x!==id);data.stars=Math.max(0,data.stars-1)}else{data.done.push(id);data.stars++}save();render()});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["day","play","stars"].forEach(x=>$(x).classList.toggle("hidden",x!==b.dataset.tab))}));
+const box=$("gameBox");let current="";
+const games={
+count:()=>{let n=2+Math.floor(Math.random()*6);return {title:"Сколько здесь ягод?",q:"🍓 ".repeat(n),a:[n,n+1,Math.max(1,n-1)].sort(()=>Math.random()-.5),right:String(n),kind:"count"}},
+english:()=>{let a=[["🐱","Cat","Кошка"],["🐶","Dog","Собака"],["☀️","Sun","Солнце"],["🍎","Apple","Яблоко"],["🐟","Fish","Рыбка"]][Math.floor(Math.random()*5)];return {title:"Как по-английски?",q:a[0],a:[a[1],["Tree","Ball","Book","Milk","Star"][Math.floor(Math.random()*5)],["Red","Dog","Cat","Moon","Bird"][Math.floor(Math.random()*5)]].sort(()=>Math.random()-.5),right:a[1],hint:a[2]}},
+memory:()=>{let n=1+Math.floor(Math.random()*9);return {title:"Запомни число! Через миг оно исчезнет.",q:String(n),a:[n,n+1,n===1?3:n-1].sort(()=>Math.random()-.5),right:String(n),memory:true}},
+kind:()=>{let a=["Обними сегодня кого-нибудь из семьи 🤗","Скажи кому-нибудь доброе слово 💐","Помоги убрать одну вещь 🧸","Улыбнись и пожелай хорошего дня ☀️"];return {title:"Твоё доброе задание",q:a[Math.floor(Math.random()*a.length)],a:["Я сделала! 💖"],right:"Я сделала! 💖"}}
+};
+function newGame(){let g=games[current]();$("gameTitle").textContent=g.title;$("question").textContent=g.q;$("gameNotice").textContent=g.hint?"Подсказка: "+g.hint:"";if(g.memory)setTimeout(()=>{$("question").textContent="❓"},1100);$("answers").innerHTML=g.a.map(a=>'<button class="answer" data-answer="'+a+'">'+a+'</button>').join("")}
+document.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.game;box.classList.remove("hidden");newGame()}));
+$("answers").addEventListener("click",e=>{let b=e.target.closest("[data-answer]");if(!b)return;let gAnswer=b.dataset.answer;let correct=games[current]().right; // replaced below with stored answer
+if(gAnswer===box.dataset.right){$("gameNotice").textContent="Ура! Ты справилась! ⭐";$("gameNotice").style.color="#29966e";data.stars++;save();render();$("answers").querySelectorAll("button").forEach(x=>x.disabled=true)}else{$("gameNotice").textContent="Попробуй ещё раз, у тебя получится! 💪";$("gameNotice").style.color="#b76b54"}});
+const originalNewGame=newGame;newGame=function(){originalNewGame();let g=lastGame;};
+let lastGame=null;
+function setupGame(){let g=games[current]();lastGame=g;box.dataset.right=g.right;$("gameTitle").textContent=g.title;$("question").textContent=g.q;$("gameNotice").textContent=g.hint?"Подсказка: "+g.hint:"";$("answers").innerHTML=g.a.map(a=>'<button class="answer" data-answer="'+a+'">'+a+'</button>').join("");if(g.memory)setTimeout(()=>{if(current==="memory")$("question").textContent="❓"},1100)}
+document.querySelectorAll("[data-game]").forEach(b=>b.replaceWith(b.cloneNode(true)));
+document.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>{current=b.dataset.game;box.classList.remove("hidden");setupGame()}));
+$("nextGame").addEventListener("click",setupGame);
+$("resetDay").addEventListener("click",()=>{if(confirm("Начать новый день? Звёздочки останутся с тобой.")){data.done=[];data.date=todayKey();save();render();document.querySelector('[data-tab="day"]').click()}});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>
